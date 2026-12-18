@@ -1055,8 +1055,8 @@ async function sumSrc(u,b){
 }
 
 /* chat con IA (modelos de Claude) */
-const MODELS=[['claude-haiku-5-5','Haiku · rápido'],['claude-sonnet-5-5','Sonnet · equilibrado'],['claude-opus-5-5','Opus · el más potente']];
-let chatOn=false,msgs=[],chatBusy=false,chatModel='claude-sonnet-5-5';
+const MODELS=['OpenRoute'];
+let chatOn=false,msgs=[],chatBusy=false,chatModel='OpenRoute';
 function pageBlob(its=items){return new Promise(res=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);its.forEach(it=>render(g,{...it,c:it.c==='ink'?'#000':it.c}));c.toBlob(res,'image/png')})}
 function bubble(m){
  const d=document.createElement('div');d.className='b '+m.r;const t=document.createElement('div');t.textContent=m.t;d.appendChild(t);

@@ -17,7 +17,7 @@ export default{
   const out=msgs.map((m,i)=>i===msgs.length-1&&m.role==='user'&&imgs.length
    ?{role:'user',content:[...imgs.map(im=>({type:'image',source:{type:'base64',media_type:im.media_type,data:im.data}})),{type:'text',text:m.content}]}
    :{role:m.role,content:m.content});
-  const model=MODELS.includes(b.model)?b.model:(b.tier==='quick'?'claude-haiku-5-5':'claude-sonnet-5-5');
+  const model=MODELS.includes(b.model)?b.model:(b.tier==='quick'?'OpenRoute' : 'OpenRoute');
   const body={model,max_tokens:2000,messages:out};
   if(b.webSearch)body.tools=[{type:'web_search_20250305',name:'web_search',max_uses:3}];
   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':env.ANTHROPIC_API_KEY,'anthropic-version':'2023-06-01'},body:JSON.stringify(body)});
