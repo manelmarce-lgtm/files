@@ -1,7 +1,7 @@
 /* Servidor intermedio de Cuaderno Pencil para Cloudflare Workers.
    La clave de Anthropic vive aquí (variable secreta ANTHROPIC_API_KEY), nunca en la página.
    Variables: ANTHROPIC_API_KEY (secreta) y ALLOWED_ORIGIN (la dirección de tu app, p. ej. https://tuusuario.github.io). */
-const MODELS=['claude-haiku-5-5','claude-sonnet-5-5','claude-opus-5-5'];
+const MODELS=['Gemini'];
 export default{
  async fetch(req,env){
   const origin=req.headers.get('Origin')||'',allow=env.ALLOWED_ORIGIN||'';
